@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Lucky — Practical E-Books, Guides &amp; Templates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF9F7',
+            surface: '#FFFFFF',
+            ink: '#171614',
+            muted: '#5E5A52',
+            hairline: '#E6E2DA',
+            pine: '#1B4332',
+            'pine-hover': '#143326',
+            'dark-bg': '#111110',
+            'dark-surface': '#1A1A18',
+            'dark-border': '#2B2B28',
+            'dark-ink': '#F2F0EC',
+            'dark-muted': '#A39E93',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Crisp scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CFCAC0; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #3A3934; }
+    /* Accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner { overflow: hidden; }
+    .accordion-item[data-open="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+    .accordion-icon { transition: transform 0.2s ease; }
+    /* Subtle card hover */
+    .product-card:hover .product-img {
+      transform: scale(1.025);
+    }
+    .product-img {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Page view animation */
+    .view-section { animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Drawer animation */
+    #cartDrawerPanel {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-closed #cartDrawerPanel {
+      transform: translateX(100%);
+    }
+    .drawer-open #cartDrawerPanel {
+      transform: translateX(0);
+    }
+    /* Keep focus rings clean */
+    :focus-visible {
+      outline: 2px solid #1B4332;
+      outline-offset: 2px;
+    }
+    .dark :focus-visible {
+      outline-color: #34D399;
+    }
+    /* Print-clean policy prose */
+    .policy-prose h3 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin-top: 1.75rem;
+      margin-bottom: 0.6rem;
+    }
+    .policy-prose p, .policy-prose li {
+      font-size: 0.95rem;
+      line-height: 1.72;
+    }
+    .policy-prose ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .policy-prose li + li {
+      margin-top: 0.3rem;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink dark:bg-dark-bg dark:text-dark-ink antialiased selection:bg-pine selection:text-white">
+
+  <!-- Announcement Strip -->
+  <div class="bg-pine text-white text-xs sm:text-[13px] py-2 px-4 text-center tracking-wide">
+    <span>Instant electronic delivery to your inbox after payment confirmation.</span>
+    <button type="button" data-nav="store" class="ml-2 underline underline-offset-2 font-medium hover:opacity-85">Browse catalog</button>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-paper/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-hairline dark:border-dark-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <button type="button" data-nav="home" class="flex items-center gap-2.5 shrink-0 group text-left" aria-label="Digital Lucky Home">
+        <span class="w-8 h-8 rounded-md bg-pine dark:bg-emerald-700 text-white flex items-center justify-center font-display text-lg italic leading-none">DL</span>
+        <span class="text-[17px] font-semibold tracking-tight">Digital Lucky</span>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted dark:text-dark-muted" aria-label="Primary navigation">
+        <button type="button" data-nav="home" class="nav-link hover:text-ink dark:hover:text-dark-ink transition-colors whitespace-nowrap">Home</button>
+        <button type="button" data-nav="store" class="nav-link hover:text-ink dark:hover:text-dark-ink transition-colors whitespace-nowrap">Products</button>
+        <button type="button" data-nav="about" class="nav-link hover:text-ink dark:hover:text-dark-ink transition-colors whitespace-nowrap">About</button>
+        <button type="button" data-nav="contact" class="nav-link hover:text-ink dark:hover:text-dark-ink transition-colors whitespace-nowrap">Contact</button>
+        <!-- Policies Dropdown -->
+        <div class="relative" id="policiesDropdownWrap">
+          <button type="button" id="policiesDropdownBtn" class="inline-flex items-center gap-1 hover:text-ink dark:hover:text-dark-ink transition-colors whitespace-nowrap" aria-expanded="false" aria-haspopup="true">
+            Policies
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+          </button>
+          <div id="policiesDropdownMenu" class="hidden absolute right-0 mt-2.5 w-56 rounded-lg bg-surface dark:bg-dark-surface border border-hairline dark:border-dark-border shadow-lg py-1.5 z-50">
+            <button type="button" data-nav="privacy" class="w-full text-left px-4 py-2 text-sm text-ink dark:text-dark-ink hover:bg-paper dark:hover:bg-dark-bg">Privacy Policy</button>
+            <button type="button" data-nav="terms" class="w-full text-left px-4 py-2 text-sm text-ink dark:text-dark-ink hover:bg-paper dark:hover:bg-dark-bg">Terms &amp; Conditions</button>
+            <button type="button" data-nav="refund" class="w-full text-left px-4 py-2 text-sm text-ink dark:text-dark-ink hover:bg-paper dark:hover:bg-dark-bg">Refund &amp; Cancellation</button>
+            <button type="button" data-nav="shipping" class="w-full text-left px-4 py-2 text-sm text-ink dark:text-dark-ink hover:bg-paper dark:hover:bg-dark-bg">Shipping &amp; Delivery</button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="themeToggle" class="p-2 rounded-md border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface text-muted dark:text-dark-muted hover:text-ink dark:hover:text-dark-ink transition-colors" aria-label="Toggle dark mode">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button type="button" id="openCartBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-ink dark:bg-dark-ink text-white dark:text-dark-bg text-sm font-medium hover:opacity-90 transition-opacity" aria-label="Open shopping cart">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-pine dark:bg-emerald-600 text-white text-[11px] font-semibold tabular-nums">0</span>
+        </button>
+        <button type="button" id="mobileMenuBtn" class="md:hidden p-2 rounded-md border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface text-ink dark:text-dark-ink" aria-label="Open menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface px-4 py-4 space-y-1">
+      <button type="button" data-nav="home" class="block w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-paper dark:hover:bg-dark-bg">Home</button>
+      <button type="button" data-nav="store" class="block w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-paper dark:hover:bg-dark-bg">Products</button>
+      <button type="button" data-nav="about" class="block w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-paper dark:hover:bg-dark-bg">About Us</button>
+      <button type="button" data-nav="contact" class="block w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-paper dark:hover:bg-dark-bg">Contact Us</button>
+      <div class="pt-2 mt-2 border-t border-hairline dark:border-dark-border">
+        <p class="px-3 pb-1 text-[11px] uppercase tracking-wider text-muted dark:text-dark-muted font-semibold">Legal &amp; Policies</p>
+        <button type="button" data-nav="privacy" class="block w-full text-left px-3 py-2 rounded-md text-sm text-muted dark:text-dark-muted hover:text-ink dark:hover:text-dark-ink">Privacy Policy</button>
+        <button type="button" data-nav="terms" class="block w-full text-left px-3 py-2 rounded-md text-sm text-muted dark:text-dark-muted hover:text-ink dark:hover:text-dark-ink">Terms &amp; Conditions</button>
+        <button type="button" data-nav="refund" class="block w-full text-left px-3 py-2 rounded-md text-sm text-muted dark:text-dark-muted hover:text-ink dark:hover:text-dark-ink">Refund &amp; Cancellation</button>
+        <button type="button" data-nav="shipping" class="block w-full text-left px-3 py-2 rounded-md text-sm text-muted dark:text-dark-muted hover:text-ink dark:hover:text-dark-ink">Shipping &amp; Delivery</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="appMain" class="min-h-[calc(100vh-16rem)]">
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="view-section">
+      <!-- Hero -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-20 pb-14 lg:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface text-xs font-medium text-muted dark:text-dark-muted">
+              <span class="w-1.5 h-1.5 rounded-full bg-pine dark:bg-emerald-400"></span>
+              Independent digital publishing &amp; tools
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[62px] leading-[1.06] tracking-tight text-ink dark:text-dark-ink">
+              Well-crafted e-books and working templates, ready the moment you buy.
+            </h1>
+            <p class="text-base sm:text-lg text-muted dark:text-dark-muted leading-relaxed max-w-xl">
+              Practical field guides, spreadsheets, and starter kits built for freelancers, creators, and small business owners. No filler, no subscriptions—pay once and download immediately.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" data-nav="store" class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-pine hover:bg-pine-hover dark:bg-emerald-700 dark:hover:bg-emerald-600 text-white text-sm font-medium transition-colors">
+                Browse the Store
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button type="button" data-filter-jump="Bundles" class="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface text-ink dark:text-dark-ink text-sm font-medium hover:border-ink/40 dark:hover:border-dark-ink/40 transition-colors">
+                View Value Bundles
+              </button>
+            </div>
+            <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted dark:text-dark-muted">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-pine dark:text-emerald-400"></i> PDF, ZIP &amp; private links</span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-pine dark:text-emerald-400"></i> One-time purchase</span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-pine dark:text-emerald-400"></i> INR pricing via PayU</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-xl overflow-hidden border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+              <img
+                src="./images/hero.png"
+                alt="Editorial workspace featuring a matte forest green book and digital tablet"
+                class="w-full h-auto aspect-[16/10] object-cover"
+              />
+              <div class="p-4 sm:p-5 border-t border-hairline dark:border-dark-border flex items-center justify-between gap-4 bg-surface dark:bg-dark-surface">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Featured Edition</p>
+                  <p class="text-sm sm:text-base font-medium text-ink dark:text-dark-ink mt-0.5">The Solo Freelancer Operating Manual</p>
+                </div>
+                <button type="button" data-open-product="freelancer-operating-manual" class="shrink-0 text-xs sm:text-sm font-medium text-pine dark:text-emerald-400 hover:underline underline-offset-4">
+                  Inspect ₹399
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Strip -->
+      <div class="border-y border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <div class="flex items-start gap-3.5">
+            <div class="p-2.5 rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-pine dark:text-emerald-400 shrink-0">
+              <i data-lucide="download" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="text-sm font-semibold">Instant Download</h2>
+              <p class="text-sm text-muted dark:text-dark-muted mt-0.5 leading-relaxed">Files and private access links are emailed directly right after payment confirmation.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <div class="p-2.5 rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-pine dark:text-emerald-400 shrink-0">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="text-sm font-semibold">Secure Checkout</h2>
+              <p class="text-sm text-muted dark:text-dark-muted mt-0.5 leading-relaxed">Structured for PayU India checkout supporting UPI, cards, and net banking.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <div class="p-2.5 rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-pine dark:text-emerald-400 shrink-0">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="text-sm font-semibold">24/7 Support</h2>
+              <p class="text-sm text-muted dark:text-dark-muted mt-0.5 leading-relaxed">Reach us anytime for re-downloads, corrupt file replacements, or invoice help.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Quick Links -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Browse by Format</p>
+            <h2 class="font-display text-3xl sm:text-4xl mt-1">Explore categories</h2>
+          </div>
+          <button type="button" data-nav="store" class="text-sm font-medium text-pine dark:text-emerald-400 hover:underline underline-offset-4 self-start sm:self-auto">
+            See all products
+          </button>
+        </div>
+        <div id="homeCategoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+      </div>
+
+      <!-- Featured Products -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Editors' Picks</p>
+            <h2 class="font-display text-3xl sm:text-4xl mt-1">Featured resources</h2>
+          </div>
+          <button type="button" data-nav="store" class="text-sm font-medium text-pine dark:text-emerald-400 hover:underline underline-offset-4 self-start sm:self-auto">
+            Open full catalog
+          </button>
+        </div>
+        <div id="featuredProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Editorial Split Note -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Why Digital Lucky</p>
+            <h2 class="font-display text-3xl sm:text-4xl leading-tight">Built to be used on Monday morning, not skimmed and forgotten.</h2>
+            <p class="text-sm sm:text-base text-muted dark:text-dark-muted leading-relaxed">
+              Every PDF, spreadsheet, and ZIP bundle starts as a real workflow we refined for Indian freelancers and small businesses—from GST-ready invoice formats to client onboarding checklists and focused playbooks.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <div class="grid grid-cols-2 gap-4 w-full max-w-sm">
+              <div class="p-4 rounded-lg border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg">
+                <p class="font-display text-3xl tabular-nums">100%</p>
+                <p class="text-xs text-muted dark:text-dark-muted mt-1">Electronic delivery</p>
+              </div>
+              <div class="p-4 rounded-lg border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg">
+                <p class="font-display text-3xl tabular-nums">1x</p>
+                <p class="text-xs text-muted dark:text-dark-muted mt-1">Pay once, keep forever</p>
+              </div>
+            </div>
+            <button type="button" data-nav="about" class="text-sm font-medium text-pine dark:text-emerald-400 hover:underline underline-offset-4 mt-1 self-start lg:self-end">
+              Read our story
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Questions</p>
+          <h2 class="font-display text-3xl sm:text-4xl mt-1">Frequently asked</h2>
+        </div>
+        <div id="faqContainer" class="divide-y divide-hairline dark:divide-dark-border border-y border-hairline dark:border-dark-border"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: STORE ==================== -->
+    <section id="view-store" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="max-w-2xl mb-8">
+          <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Catalog</p>
+          <h1 class="font-display text-4xl sm:text-5xl mt-1">All digital products</h1>
+          <p class="text-sm sm:text-base text-muted dark:text-dark-muted mt-2">
+            Search e-books, editable templates, field guides, and complete bundles. Click any item to inspect format, file size, and delivery method.
+          </p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div id="storeCategoryTabs" class="flex items-center gap-2 overflow-x-auto pb-2 mb-5" role="tablist" aria-label="Product categories"></div>
+
+        <!-- Controls Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface mb-8">
+          <div class="md:col-span-5 relative">
+            <i data-lucide="search" class="w-4 h-4 text-muted dark:text-dark-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="search"
+              id="storeSearchInput"
+              placeholder="Search titles, topics, or file format..."
+              class="w-full pl-9 pr-3 py-2 text-sm rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink placeholder:text-muted/70"
+            />
+          </div>
+          <div class="md:col-span-2">
+            <select id="storePriceFilter" aria-label="Filter by price" class="w-full px-3 py-2 text-sm rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink">
+              <option value="all">Any price</option>
+              <option value="under-300">Under ₹300</option>
+              <option value="300-600">₹300 – ₹600</option>
+              <option value="over-600">Over ₹600</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <select id="storeTypeFilter" aria-label="Filter by delivery format" class="w-full px-3 py-2 text-sm rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink">
+              <option value="all">All formats</option>
+              <option value="PDF">PDF Download</option>
+              <option value="ZIP">ZIP Archive</option>
+              <option value="LINK">Access Link</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="storeSortSelect" aria-label="Sort products" class="w-full px-3 py-2 text-sm rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="newest">Sort: Newest</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-muted dark:text-dark-muted mb-5">
+          <span id="storeResultCount">Showing 0 products</span>
+          <button type="button" id="resetFiltersBtn" class="hidden text-pine dark:text-emerald-400 hover:underline font-medium">Reset filters</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="storeProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="storeEmptyState" class="hidden text-center py-16 px-4 rounded-xl border border-dashed border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+          <i data-lucide="search-x" class="w-8 h-8 text-muted dark:text-dark-muted mx-auto mb-3"></i>
+          <h3 class="text-base font-semibold">No matching products found</h3>
+          <p class="text-sm text-muted dark:text-dark-muted mt-1">Try adjusting your search keywords, price range, or format filter.</p>
+          <button type="button" id="emptyResetBtn" class="mt-4 px-4 py-2 rounded-md border border-hairline dark:border-dark-border text-sm font-medium hover:bg-paper dark:hover:bg-dark-bg">Clear all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ABOUT ==================== -->
+    <section id="view-about" class="view-section hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">About Digital Lucky</p>
+        <h1 class="font-display text-4xl sm:text-5xl mt-1 leading-tight">Practical digital resources without the bloat.</h1>
+
+        <div class="mt-8 rounded-xl overflow-hidden border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+          <img
+            src="./images/bundle.png"
+            alt="Stack of matte hardcover guides in forest green, sand, and charcoal"
+            class="w-full h-auto aspect-[16/9] object-cover"
+          />
+        </div>
+
+        <div class="mt-10 space-y-6 text-base text-muted dark:text-dark-muted leading-relaxed">
+          <p>
+            <strong class="text-ink dark:text-dark-ink font-medium">Digital Lucky</strong> started with a straightforward frustration: most online guides are either overly padded 300-page PDFs or overpriced subscriptions for tools you only need once. We wanted a quiet, dependable storefront for crisp, practical digital files you can download and put to work immediately.
+          </p>
+          <p>
+            Every product in our catalog—whether it is a GST-ready invoice template for Indian freelancers, a concise e-book on client pricing, or a Notion workspace starter link—is formatted cleanly, tested on desktop and mobile, and packaged with transparent file specs before you buy.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="p-6 rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+            <h2 class="text-sm font-semibold">Clear Specs Upfront</h2>
+            <p class="text-sm text-muted dark:text-dark-muted mt-2 leading-relaxed">Exact file format, download size, and delivery method are listed on every product page.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+            <h2 class="text-sm font-semibold">Made for Real Workflows</h2>
+            <p class="text-sm text-muted dark:text-dark-muted mt-2 leading-relaxed">Concise checklists, editable spreadsheets, and structured guides built for everyday execution.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+            <h2 class="text-sm font-semibold">Direct Human Support</h2>
+            <p class="text-sm text-muted dark:text-dark-muted mt-2 leading-relaxed">Need a fresh download link or have a pre-purchase question? You email us directly.</p>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-hairline dark:border-dark-border flex flex-wrap items-center justify-between gap-4">
+          <p class="text-sm text-muted dark:text-dark-muted">Ready to explore our latest releases?</p>
+          <button type="button" data-nav="store" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-pine hover:bg-pine-hover dark:bg-emerald-700 text-white text-sm font-medium transition-colors">
+            Visit the Store
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: CONTACT ==================== -->
+    <section id="view-contact" class="view-section hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Support</p>
+              <h1 class="font-display text-4xl sm:text-5xl mt-1">Contact us</h1>
+              <p class="text-sm sm:text-base text-muted dark:text-dark-muted mt-3 leading-relaxed">
+                Questions about a product, missing download email, duplicate charge, or custom template bundle? Drop us a note and we will sort it out.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface space-y-4">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Direct Support Email</p>
+                <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+                  <a href="mailto:Kanhaikumarfusion@gmail.com" class="text-sm font-medium text-pine dark:text-emerald-400 hover:underline break-all">Kanhaikumarfusion@gmail.com</a>
+                  <button type="button" id="copyEmailBtn" class="inline-flex items-center gap-1 px-2 py-1 text-xs rounded border border-hairline dark:border-dark-border hover:bg-paper dark:hover:bg-dark-bg transition-colors" title="Copy email address">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    Copy
+                  </button>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-hairline dark:border-dark-border">
+                <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Typical Response Time</p>
+                <p class="text-sm text-ink dark:text-dark-ink mt-1">Within 24 hours on business days (Monday – Saturday, 10:00 AM – 7:00 PM IST).</p>
+              </div>
+              <div class="pt-3 border-t border-hairline dark:border-dark-border">
+                <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Order Issues</p>
+                <p class="text-sm text-muted dark:text-dark-muted mt-1">Please include your order ID and the email address used during checkout so we can locate your delivery quickly.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="p-6 sm:p-8 rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contactName" class="block text-xs font-medium text-ink dark:text-dark-ink mb-1.5">Your Name *</label>
+                  <input type="text" id="contactName" required placeholder="Aarav Sharma" class="w-full px-3.5 py-2.5 text-sm rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink" />
+                </div>
+                <div>
+                  <label for="contactEmail" class="block text-xs font-medium text-ink dark:text-dark-ink mb-1.5">Email Address *</label>
+                  <input type="email" id="contactEmail" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink" />
+                </div>
+              </div>
+              <div>
+                <label for="contactTopic" class="block text-xs font-medium text-ink dark:text-dark-ink mb-1.5">Subject</label>
+                <select id="contactTopic" class="w-full px-3.5 py-2.5 text-sm rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink">
+                  <option value="Download or Access Issue">Download or Access Issue</option>
+                  <option value="Product Question">Pre-purchase Product Question</option>
+                  <option value="Billing / Refund Request">Billing / Duplicate Charge</option>
+                  <option value="Feedback or Collaboration">Feedback or Collaboration</option>
+                </select>
+              </div>
+              <div>
+                <label for="contactMessage" class="block text-xs font-medium text-ink dark:text-dark-ink mb-1.5">Message *</label>
+                <textarea id="contactMessage" rows="5" required placeholder="Tell us how we can help..." class="w-full px-3.5 py-2.5 text-sm rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink resize-y"></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md bg-pine hover:bg-pine-hover dark:bg-emerald-700 text-white text-sm font-medium transition-colors">
+                Send Message
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+              <p class="text-xs text-muted dark:text-dark-muted">In this storefront preview, messages display an immediate confirmation and prepare your email draft reference.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: PRIVACY POLICY ==================== -->
+    <section id="view-privacy" class="view-section hidden">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Legal &amp; Compliance</p>
+        <h1 class="font-display text-4xl sm:text-5xl mt-1">Privacy Policy</h1>
+        <p class="text-xs text-muted dark:text-dark-muted mt-2">Last updated: December 24, 2026</p>
+        <div class="policy-prose mt-8 text-muted dark:text-dark-muted space-y-3">
+          <p>Digital Lucky respects your privacy. This policy explains what information we collect when you browse our storefront or purchase digital products, and how that information is used.</p>
+          <h3>1. Information We Collect</h3>
+          <ul>
+            <li><strong>Order &amp; Delivery Details:</strong> Your full name, email address (required for electronic delivery of purchased files and links), and phone number provided during checkout.</li>
+            <li><strong>Transaction Metadata:</strong> Order ID, purchased product titles, amount paid, and payment confirmation status returned by our payment gateway (PayU). We never store your card numbers, CVV, or UPI PIN on our servers.</li>
+            <li><strong>Standard Analytics:</strong> Non-personally identifiable usage metrics (such as page views, device type, and general traffic sources) to improve storefront performance and product clarity.</li>
+          </ul>
+          <h3>2. How We Use Your Information</h3>
+          <ul>
+            <li>Deliver purchased e-books, templates, ZIP archives, or private access links to your email address.</li>
+            <li>Send order confirmation receipts, invoice references, and critical file-update notices.</li>
+            <li>Respond to customer support inquiries and verify duplicate-charge or corrupt-file claims.</li>
+          </ul>
+          <h3>3. Data Sharing &amp; Storage</h3>
+          <p>We do not sell or rent customer emails to third parties. Information is shared strictly with essential service providers required to fulfill your order—specifically our payment processor (PayU) and cloud database/email delivery infrastructure (such as Firebase/Firestore and transactional email services).</p>
+          <h3>4. Your Choices &amp; Contact</h3>
+          <p>To request correction or deletion of your personal contact details from our records, write to <a href="mailto:Kanhaikumarfusion@gmail.com" class="text-pine dark:text-emerald-400 underline">Kanhaikumarfusion@gmail.com</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: TERMS & CONDITIONS ==================== -->
+    <section id="view-terms" class="view-section hidden">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Legal &amp; Compliance</p>
+        <h1 class="font-display text-4xl sm:text-5xl mt-1">Terms &amp; Conditions</h1>
+        <p class="text-xs text-muted dark:text-dark-muted mt-2">Last updated: December 24, 2026</p>
+        <div class="policy-prose mt-8 text-muted dark:text-dark-muted space-y-3">
+          <p>By purchasing or downloading any product from Digital Lucky, you agree to the following terms governing digital goods and intellectual property.</p>
+          <h3>1. Digital Goods Usage License</h3>
+          <p>Upon successful payment confirmation, Digital Lucky grants you a non-exclusive, non-transferable, single-user license to download and use the purchased e-book, guide, template, or toolkit for your personal or internal business projects.</p>
+          <h3>2. Prohibited Redistribution</h3>
+          <ul>
+            <li>You may not resell, redistribute, sublicense, share publicly, or upload purchased files or private access links to third-party marketplaces, Telegram/WhatsApp groups, or file-sharing sites.</li>
+            <li>Removing copyright notices or claiming authorship of original Digital Lucky content is prohibited.</li>
+          </ul>
+          <h3>3. Pricing &amp; Payment</h3>
+          <p>All prices are listed in Indian Rupees (INR / ₹) and are subject to change without prior notice. Orders are processed only after verified payment confirmation from our payment gateway.</p>
+          <h3>4. Product Accuracy &amp; Support</h3>
+          <p>We take reasonable care to keep templates and guides accurate and usable. For educational or business templates (such as invoice formats or planners), please verify applicability to your specific tax or legal requirements with a qualified professional.</p>
+          <h3>5. Contact</h3>
+          <p>Questions regarding licensing or these terms can be sent to <a href="mailto:Kanhaikumarfusion@gmail.com" class="text-pine dark:text-emerald-400 underline">Kanhaikumarfusion@gmail.com</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: REFUND POLICY ==================== -->
+    <section id="view-refund" class="view-section hidden">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Legal &amp; Compliance</p>
+        <h1 class="font-display text-4xl sm:text-5xl mt-1">Refund &amp; Cancellation Policy</h1>
+        <p class="text-xs text-muted dark:text-dark-muted mt-2">Last updated: December 24, 2026</p>
+        <div class="policy-prose mt-8 text-muted dark:text-dark-muted space-y-3">
+          <div class="p-4 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface text-ink dark:text-dark-ink text-sm">
+            Because our products are instant-access electronic downloads (e-books, templates, ZIP files, and private links), <strong>all sales are generally non-refundable once delivered</strong>.
+          </div>
+          <h3>1. Exceptions Eligible for Refund or Replacement</h3>
+          <ul>
+            <li><strong>Duplicate Charge:</strong> If you were accidentally billed more than once for the same order, the duplicate transaction will be refunded in full to the original payment method.</li>
+            <li><strong>Corrupt or Inaccessible File:</strong> If a downloaded file is corrupted, empty, or the access link fails to work and we are unable to provide a working replacement within 48 hours of your support email.</li>
+            <li><strong>Non-Delivery After Confirmed Payment:</strong> If payment was deducted and confirmed, but delivery fails and cannot be resolved manually by support.</li>
+          </ul>
+          <h3>2. Cancellation Policy</h3>
+          <p>Because digital files are queued for immediate delivery upon payment confirmation, orders cannot be cancelled once the payment is completed and the file link has been dispatched.</p>
+          <h3>3. How to Request Help</h3>
+          <p>Email <a href="mailto:Kanhaikumarfusion@gmail.com" class="text-pine dark:text-emerald-400 underline">Kanhaikumarfusion@gmail.com</a> within 7 days of purchase with your order ID, payment screenshot/reference, and checkout email. Approved refunds are typically processed within 5–7 business days back to the original payment source.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SHIPPING & DELIVERY POLICY ==================== -->
+    <section id="view-shipping" class="view-section hidden">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Legal &amp; Compliance</p>
+        <h1 class="font-display text-4xl sm:text-5xl mt-1">Shipping &amp; Delivery Policy</h1>
+        <p class="text-xs text-muted dark:text-dark-muted mt-2">Last updated: December 24, 2026</p>
+        <div class="policy-prose mt-8 text-muted dark:text-dark-muted space-y-3">
+          <div class="p-4 rounded-lg border border-pine/30 dark:border-emerald-700 bg-pine/5 dark:bg-emerald-950/30 text-ink dark:text-dark-ink text-sm">
+            <strong>Digital / Electronic Delivery — no physical shipping; files/links are delivered via email after payment confirmation.</strong>
+          </div>
+          <h3>1. Delivery Method</h3>
+          <p>Every item sold on Digital Lucky is a digital product. No physical books, USB drives, or parcels are shipped to your postal address. Delivery occurs exclusively via electronic mail (download link for PDF/ZIP files, or private view/duplicate access link) to the email address entered at checkout.</p>
+          <h3>2. Delivery Timeline</h3>
+          <ul>
+            <li>Under normal conditions, download links are sent immediately (usually within 2–5 minutes) after PayU payment confirmation.</li>
+            <li>Occasionally, email providers may filter automated delivery messages into the <em>Promotions</em>, <em>Updates</em>, or <em>Spam</em> folder. Please check those folders before contacting support.</li>
+          </ul>
+          <h3>3. Shipping Fees</h3>
+          <p>There are <strong>zero shipping or handling charges</strong> (₹0) on any order.</p>
+          <h3>4. Incorrect Email or Missing File</h3>
+          <p>If you entered a typo in your checkout email or did not receive your files within 30 minutes of a confirmed payment, contact <a href="mailto:Kanhaikumarfusion@gmail.com" class="text-pine dark:text-emerald-400 underline">Kanhaikumarfusion@gmail.com</a> with your payment reference and we will re-send your download link promptly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: FULL-SCREEN PRODUCT DETAIL PAGE ==================== -->
+    <section id="view-product" class="view-section hidden">
+      <div id="productPageContent" class="pb-28 lg:pb-16"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <button type="button" data-nav="home" class="flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-md bg-pine dark:bg-emerald-700 text-white flex items-center justify-center font-display text-lg italic leading-none">DL</span>
+            <span class="text-[17px] font-semibold tracking-tight">Digital Lucky</span>
+          </button>
+          <p class="text-sm text-muted dark:text-dark-muted max-w-sm leading-relaxed">
+            An independent digital storefront publishing practical e-books, field guides, templates, and downloadable toolkits—delivered electronically after checkout.
+          </p>
+          <p class="text-sm">
+            <span class="text-muted dark:text-dark-muted">Support: </span>
+            <a href="mailto:Kanhaikumarfusion@gmail.com" class="font-medium text-pine dark:text-emerald-400 hover:underline break-all">Kanhaikumarfusion@gmail.com</a>
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="text-xs uppercase tracking-wider font-semibold text-ink dark:text-dark-ink">Storefront</h3>
+          <ul class="space-y-2 text-sm text-muted dark:text-dark-muted">
+            <li><button type="button" data-nav="home" class="hover:text-ink dark:hover:text-dark-ink transition-colors">Home</button></li>
+            <li><button type="button" data-nav="store" class="hover:text-ink dark:hover:text-dark-ink transition-colors">Products</button></li>
+            <li><button type="button" data-nav="about" class="hover:text-ink dark:hover:text-dark-ink transition-colors">About Us</button></li>
+            <li><button type="button" data-nav="contact" class="hover:text-ink dark:hover:text-dark-ink transition-colors">Contact Us</button></li>
+          </ul>
+        </div>
+
+        <!-- Legal Links -->
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="text-xs uppercase tracking-wider font-semibold text-ink dark:text-dark-ink">Legal &amp; Policies</h3>
+          <ul class="space-y-2 text-sm text-muted dark:text-dark-muted">
+            <li><button type="button" data-nav="privacy" class="hover:text-ink dark:hover:text-dark-ink transition-colors">Privacy Policy</button></li>
+            <li><button type="button" data-nav="terms" class="hover:text-ink dark:hover:text-dark-ink transition-colors">Terms &amp; Conditions</button></li>
+            <li><button type="button" data-nav="refund" class="hover:text-ink dark:hover:text-dark-ink transition-colors">Refund Policy</button></li>
+            <li><button type="button" data-nav="shipping" class="hover:text-ink dark:hover:text-dark-ink transition-colors">Shipping / Delivery Policy</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-hairline dark:border-dark-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted dark:text-dark-muted">
+        <p>&copy; 2026 Digital Lucky. All rights reserved. Digital delivery only.</p>
+        <button type="button" id="openSchemaModalBtn" class="hover:text-ink dark:hover:text-dark-ink underline underline-offset-4 transition-colors">
+          Firestore &amp; PayU Config Reference
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product details open as a full-screen page view (#view-product) -->
+
+  <!-- ==================== CART & CHECKOUT DRAWER ==================== -->
+  <div id="cartDrawer" class="hidden drawer-closed fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Shopping cart and checkout">
+    <div id="cartDrawerBackdrop" class="absolute inset-0 bg-black/45 backdrop-blur-[1px]"></div>
+    <aside id="cartDrawerPanel" class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-surface dark:bg-dark-surface border-l border-hairline dark:border-dark-border shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-hairline dark:border-dark-border flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-semibold">Your Cart</h2>
+          <p class="text-xs text-muted dark:text-dark-muted">Electronic delivery — ₹0 shipping</p>
+        </div>
+        <button type="button" id="closeCartBtn" class="p-2 rounded-md border border-hairline dark:border-dark-border hover:bg-paper dark:hover:bg-dark-bg" aria-label="Close cart">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- Items List -->
+        <div id="cartItemsList" class="space-y-3"></div>
+
+        <!-- Empty Cart State -->
+        <div id="cartEmptyState" class="hidden text-center py-10 px-4">
+          <i data-lucide="shopping-bag" class="w-8 h-8 text-muted dark:text-dark-muted mx-auto mb-3"></i>
+          <p class="text-sm font-medium">Your cart is empty</p>
+          <p class="text-xs text-muted dark:text-dark-muted mt-1">Add an e-book, guide, or template to begin checkout.</p>
+          <button type="button" id="cartBrowseBtn" class="mt-4 px-4 py-2 rounded-md bg-pine text-white text-xs font-medium hover:bg-pine-hover">Browse products</button>
+        </div>
+
+        <!-- Checkout Form -->
+        <form id="checkoutForm" class="hidden space-y-4 pt-5 border-t border-hairline dark:border-dark-border">
+          <h3 class="text-sm font-semibold">Delivery &amp; Buyer Details</h3>
+          <div>
+            <label for="buyerName" class="block text-xs font-medium mb-1">Full Name *</label>
+            <input type="text" id="buyerName" required placeholder="e.g. Rohan Verma" class="w-full px-3 py-2 text-sm rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink" />
+          </div>
+          <div>
+            <label for="buyerEmail" class="block text-xs font-medium mb-1">Email Address (for digital delivery) *</label>
+            <input type="email" id="buyerEmail" required placeholder="you@example.com" class="w-full px-3 py-2 text-sm rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink" />
+          </div>
+          <div>
+            <label for="buyerPhone" class="block text-xs font-medium mb-1">Phone Number *</label>
+            <input type="tel" id="buyerPhone" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" class="w-full px-3 py-2 text-sm rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink" />
+          </div>
+
+          <div class="rounded-lg border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg p-3.5 space-y-2 text-xs">
+            <div class="flex justify-between text-muted dark:text-dark-muted">
+              <span>Items subtotal</span>
+              <span id="summarySubtotal" class="tabular-nums font-medium text-ink dark:text-dark-ink">₹0</span>
+            </div>
+            <div class="flex justify-between text-muted dark:text-dark-muted">
+              <span>Electronic delivery</span>
+              <span class="text-pine dark:text-emerald-400 font-medium">Free</span>
+            </div>
+            <div class="pt-2 border-t border-hairline dark:border-dark-border flex justify-between text-sm font-semibold">
+              <span>Total payable</span>
+              <span id="summaryTotal" class="tabular-nums">₹0</span>
+            </div>
+          </div>
+
+          <button type="submit" id="payWithPayUBtn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-pine hover:bg-pine-hover dark:bg-emerald-700 dark:hover:bg-emerald-600 text-white text-sm font-semibold transition-colors">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            Pay with PayU
+          </button>
+          <p class="text-[11px] text-center text-muted dark:text-dark-muted leading-relaxed">
+            Ready to wire to PayU India backend hash generation &amp; webhook. By continuing you agree to our
+            <button type="button" data-nav="terms" class="underline">Terms</button> &amp;
+            <button type="button" data-nav="refund" class="underline">Refund Policy</button>.
+          </p>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== PAYU HOOK CONFIRMATION MODAL ==================== -->
+  <div id="payuModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="payuModalTitle">
+    <div id="payuModalBackdrop" class="absolute inset-0 bg-black/55 backdrop-blur-[2px]"></div>
+    <div class="relative w-full max-w-lg rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="p-2 rounded-full bg-pine/10 dark:bg-emerald-900/40 text-pine dark:text-emerald-400">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h3 id="payuModalTitle" class="text-base font-semibold">PayU Checkout Hook Ready</h3>
+            <p class="text-xs text-muted dark:text-dark-muted">Preview mode — no payment was charged</p>
+          </div>
+        </div>
+        <button type="button" id="closePayuModal" class="p-1.5 rounded-md hover:bg-paper dark:hover:bg-dark-bg" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-sm text-muted dark:text-dark-muted leading-relaxed">
+        The order payload below has been validated and prepared for <code class="text-xs bg-paper dark:bg-dark-bg px-1.5 py-0.5 rounded border border-hairline dark:border-dark-border">window.initiatePayUCheckout(payload)</code>. Connect your backend endpoint to generate the PayU SHA-512 hash and trigger email delivery on webhook confirmation.
+      </p>
+      <pre id="payuPayloadPreview" class="text-xs bg-paper dark:bg-dark-bg border border-hairline dark:border-dark-border rounded-lg p-3.5 overflow-x-auto max-h-60 leading-relaxed text-ink dark:text-dark-ink"></pre>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="donePayuModal" class="px-4 py-2 rounded-md bg-ink dark:bg-dark-ink text-white dark:text-dark-bg text-sm font-medium">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIRESTORE & ADMIN CONFIG MODAL (READ-ONLY REFERENCE) ==================== -->
+  <div id="schemaModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="schemaModalTitle">
+    <div id="schemaModalBackdrop" class="absolute inset-0 bg-black/55 backdrop-blur-[2px]"></div>
+    <div class="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 id="schemaModalTitle" class="text-lg font-semibold">Firestore &amp; Admin Product Config</h3>
+          <p class="text-xs text-muted dark:text-dark-muted mt-0.5">Read-only architecture reference — no public unsecured admin panel is exposed.</p>
+        </div>
+        <button type="button" id="closeSchemaModal" class="p-1.5 rounded-md hover:bg-paper dark:hover:bg-dark-bg" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-sm text-muted dark:text-dark-muted leading-relaxed">
+        Manage product titles, prices, categories, and private delivery URLs securely inside your <strong>Firebase Console &rarr; Firestore Database</strong> collection <code class="text-xs bg-paper dark:bg-dark-bg px-1.5 py-0.5 rounded border border-hairline dark:border-dark-border">products/{productId}</code> (with Admin-only write rules). Never store public delivery links in client-side code once live.
+      </p>
+      <pre id="schemaPreview" class="text-xs bg-paper dark:bg-dark-bg border border-hairline dark:border-dark-border rounded-lg p-4 overflow-x-auto leading-relaxed"></pre>
+      <div class="flex justify-end">
+        <button type="button" id="doneSchemaModal" class="px-4 py-2 rounded-md bg-pine text-white text-sm font-medium">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] opacity-0 translate-y-3 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-lg bg-ink dark:bg-dark-ink text-white dark:text-dark-bg text-sm font-medium shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <i data-lucide="check" class="w-4 h-4 text-emerald-400 dark:text-pine"></i>
+      <span id="toastText">Added to cart</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. FIREBASE (FIRESTORE) & PAYU INTEGRATION CONFIG (PLACEHOLDER STRUCTURE)
+     * =========================================================================
+     * When deploying to production:
+     * - Replace PRODUCTS_CATALOG fallback with live reads from Firestore `products` collection.
+     * - Keep `deliveryUrl` in a protected `product_files` collection accessible ONLY
+     *   by your backend Cloud Function / server after PayU webhook verifies payment hash.
+     * - Do NOT expose an unsecured client-side admin login in production; manage items
+     *   via Firebase Console or an Auth-guarded Admin SDK route.
+     */
+    const FIREBASE_CONFIG_TEMPLATE = {
+      projectId: 'YOUR_FIREBASE_PROJECT_ID',
+      collections: {
+        products: 'products',       // Public catalog: title, price, category, format, size, active
+        orders: 'orders',           // Server-written order records & PayU txnid status
+        deliveryFiles: 'product_files', // Protected backend-only storage/signed URLs
+      },
+    };
+
+    const ADMIN_PRODUCT_CONFIG_SCHEMA = {
+      id: 'freelancer-operating-manual',
+      title: 'The Solo Freelancer Operating Manual',
+      category: 'E-Books', // E-Books | Templates | Guides | Bundles | Toolkits
+      price: 399,          // INR (integer)
+      compareAtPrice: 699, // Optional strike-through MRP
+      format: 'PDF',       // PDF | ZIP | LINK
+      fileSize: '8.4 MB',
+      deliveryType: 'PDF download', // 'PDF download' | 'ZIP file' | 'Private access link'
+      deliveryUrl: 'gs://your-bucket/private/freelancer-manual-v2.pdf', // Managed backend-only
+      featured: true,
+      isNew: true,
+      active: true,
+    };
+
+    /**
+     * Ready-to-wire PayU checkout hook.
+     * Replace the modal preview with a POST to your backend `/api/payu/initiate`
+     * which returns the signed merchant key, txnid, and SHA-512 hash for PayU Bolt/Hosted.
+     */
+    // Live hone par yahan apna Cloudflare Worker URL daalein:
+    // Example: const PAYU_API_BASE = 'https://digital-lucky-payu.your-subdomain.workers.dev';
+    const PAYU_API_BASE = '';
+
+    window.initiatePayUCheckout = async function (orderPayload) {
+      if (!PAYU_API_BASE) {
+        const preview = document.getElementById('payuPayloadPreview');
+        preview.textContent = JSON.stringify({
+          note: 'Set PAYU_API_BASE in index.html to connect your Cloudflare Worker',
+          endpoint: 'POST /api/payu/initiate',
+          webhook: 'POST /api/payu/webhook -> verify reverse hash -> email delivery links',
+          ...orderPayload,
+        }, null, 2);
+        document.getElementById('payuModal').classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      const btn = document.getElementById('payWithPayUBtn');
+      const originalText = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = 'Redirecting to PayU...';
+      }
+
+      try {
+        const res = await fetch(`${PAYU_API_BASE.replace(/\/$/, '')}/api/payu/initiate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderPayload),
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || 'Could not initiate payment');
+        }
+        const data = await res.json();
+
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = data.actionUrl;
+        Object.entries(data.params).forEach(([k, v]) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = k;
+          input.value = String(v ?? '');
+          form.appendChild(input);
+        });
+        document.body.appendChild(form);
+        form.submit();
+      } catch (err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+        showToast(err.message || 'Payment setup error — try again');
+      }
+    };
+
+    /**
+     * Placeholder catalog mirroring Firestore document shape.
+     */
+    const PRODUCTS_CATALOG = [
+      {
+        id: 'freelancer-operating-manual',
+        title: 'The Solo Freelancer Operating Manual',
+        subtitle: 'Pricing, client boundaries, and steady monthly retainers in India.',
+        category: 'E-Books',
+        price: 399,
+        compareAtPrice: 699,
+        format: 'PDF',
+        fileSize: '8.4 MB',
+        deliveryType: 'PDF download',
+        pagesOrItems: '94 pages',
+        badge: 'Bestseller',
+        featured: true,
+        isNew: false,
+        createdAt: '2026-10-12',
+        image: './images/ebook.png',
+        description: 'A grounded, no-fluff handbook written for independent designers, developers, and consultants. Covers writing proposals that close, handling late payments calmly, and switching one-off projects into predictable retainers.',
+        highlights: [
+          'Practical pricing frameworks for Indian & international clients',
+          'Email scripts for scope creep, follow-ups, and overdue invoices',
+          'Clean printable PDF formatted for laptop, tablet, and phone',
+        ],
+      },
+      {
+        id: 'gst-invoice-proposal-kit',
+        title: 'GST Invoice & Proposal Kit',
+        subtitle: 'Editable invoice, quotation, and scope-of-work templates.',
+        category: 'Templates',
+        price: 249,
+        compareAtPrice: 499,
+        format: 'ZIP',
+        fileSize: '14.2 MB',
+        deliveryType: 'ZIP file',
+        pagesOrItems: '12 templates',
+        badge: 'Instant Delivery',
+        featured: true,
+        isNew: true,
+        createdAt: '2026-12-08',
+        image: './images/template.png',
+        description: 'Stop building invoices from scratch. Includes clean, print-ready Word, Excel, and PDF templates with CGST/SGST/IGST line items, bank & UPI payment blocks, and matching client proposal decks.',
+        highlights: [
+          'Auto-calculating Excel GST invoice & quote sheet',
+          'Editable DOCX service proposal & agreement starter',
+          'Minimal typography that looks credible on the first send',
+        ],
+      },
+      {
+        id: 'creator-launch-bundle',
+        title: 'Complete Creator Launch Bundle',
+        subtitle: '3 e-books + 18 business templates in one discounted download.',
+        category: 'Bundles',
+        price: 899,
+        compareAtPrice: 1799,
+        format: 'ZIP',
+        fileSize: '42.6 MB',
+        deliveryType: 'ZIP file',
+        pagesOrItems: '3 guides + 18 files',
+        badge: 'Save 50%',
+        featured: true,
+        isNew: true,
+        createdAt: '2026-12-15',
+        image: './images/bundle.png',
+        description: 'Everything you need to package, price, and sell your first digital product. Combines our Freelancer Manual, GST Invoice Kit, Content Calendar, and Launch Checklist into a single neatly organized archive.',
+        highlights: [
+          'Includes all major PDF guides and editable template files',
+          'Step-by-step product validation & launch email sequence',
+          'Lifetime free access to minor v1.x corrections',
+        ],
+      },
+      {
+        id: 'small-business-expense-hub',
+        title: 'Personal & Studio Finance Hub',
+        subtitle: 'Minimalist income, expense, and tax-ready quarterly tracker.',
+        category: 'Toolkits',
+        price: 349,
+        compareAtPrice: 599,
+        format: 'LINK',
+        fileSize: 'Cloud Copy',
+        deliveryType: 'Private access link',
+        pagesOrItems: 'Notion + Sheets',
+        badge: 'Instant Delivery',
+        featured: false,
+        isNew: true,
+        createdAt: '2026-11-28',
+        image: './images/toolkit.png',
+        description: 'Duplicate this clean workspace directly into your Notion or Google Sheets account. Track monthly retainers, pending invoices, deductible software expenses, and savings targets in five minutes a week.',
+        highlights: [
+          'One-click duplicate link delivered immediately via email',
+          'Built-in INR currency formatting and quarterly summaries',
+          'Includes quick 2-page PDF setup guide',
+        ],
+      },
+      {
+        id: 'client-onboarding-guide',
+        title: 'Client Onboarding Field Guide',
+        subtitle: 'Kickoff checklists and discovery questionnaires that save hours.',
+        category: 'Guides',
+        price: 199,
+        compareAtPrice: 349,
+        format: 'PDF',
+        fileSize: '4.1 MB',
+        deliveryType: 'PDF download',
+        pagesOrItems: '38 pages',
+        badge: 'Quick Read',
+        featured: false,
+        isNew: false,
+        createdAt: '2026-09-20',
+        image: './images/ebook.png',
+        description: 'First impressions determine how smoothly a project runs. Use this practical guide to collect assets, align timelines, and establish clear communication rules before opening your first working file.',
+        highlights: [
+          'Discovery call question bank & welcome email templates',
+          'Milestone handoff checklist to prevent endless revisions',
+          'Concise 30-minute read you can apply immediately',
+        ],
+      },
+      {
+        id: 'reels-content-calendar-pack',
+        title: '90-Day Content Calendar Pack',
+        subtitle: 'Structured post prompts and hook formulas for solo creators.',
+        category: 'Templates',
+        price: 299,
+        compareAtPrice: 499,
+        format: 'LINK',
+        fileSize: 'Cloud Copy',
+        deliveryType: 'Private access link',
+        pagesOrItems: '90 prompts + board',
+        badge: 'Instant Delivery',
+        featured: false,
+        isNew: false,
+        createdAt: '2026-10-30',
+        image: './images/template.png',
+        description: 'A calm planning board for Instagram, YouTube Shorts, and LinkedIn. Organizes ideas by pillar (education, proof, story, offer) so you stop staring at a blank screen before recording.',
+        highlights: [
+          'Access link for both Google Sheets and Notion',
+          'Status tracking from Idea to Published',
+          'Reusable every quarter with zero formatting mess',
+        ],
+      },
+      {
+        id: 'digital-product-launch-ebook',
+        title: 'First Digital Product Playbook',
+        subtitle: 'From raw idea to first 50 paying customers without paid ads.',
+        category: 'E-Books',
+        price: 449,
+        compareAtPrice: 799,
+        format: 'PDF',
+        fileSize: '6.8 MB',
+        deliveryType: 'PDF download',
+        pagesOrItems: '76 pages',
+        badge: 'Popular',
+        featured: false,
+        isNew: true,
+        createdAt: '2026-12-01',
+        image: './images/toolkit.png',
+        description: 'A step-by-step walkthrough for turning templates, notes, or domain expertise into a clean, sellable download. Covers pricing tiers, landing page copy, payment gateway readiness, and honest marketing.',
+        highlights: [
+          'Real launch timeline broken into 14 focused daily steps',
+          'Copywriting checklist for product cards and FAQs',
+          'Clear legal & policy checklist for payment gateways',
+        ],
+      },
+      {
+        id: 'deep-work-study-toolkit',
+        title: 'Focus & Weekly Review Toolkit',
+        subtitle: 'Minimalist printable planners and digital review sheets.',
+        category: 'Toolkits',
+        price: 179,
+        compareAtPrice: 299,
+        format: 'ZIP',
+        fileSize: '9.5 MB',
+        deliveryType: 'ZIP file',
+        pagesOrItems: '8 printable PDFs',
+        badge: 'Under ₹200',
+        featured: false,
+        isNew: false,
+        createdAt: '2026-08-18',
+        image: './images/bundle.png',
+        description: 'Built for students, developers, and writers who prefer simple paper-and-pen structure. Includes clean A4/Letter weekly review sheets, daily time-blocking logs, and project tracker cards.',
+        highlights: [
+          'Printer-friendly monochrome design (low ink usage)',
+          'Both A4 and US Letter PDF sizes included in ZIP',
+          'Zero distracting graphics—just clean writing space',
+        ],
+      },
+      {
+        id: 'cold-email-outreach-guide',
+        title: 'Direct Outreach & Pitch Guide',
+        subtitle: 'Short, respectful messages that earn real replies from founders.',
+        category: 'Guides',
+        price: 279,
+        compareAtPrice: 449,
+        format: 'PDF',
+        fileSize: '3.6 MB',
+        deliveryType: 'PDF download',
+        pagesOrItems: '44 pages',
+        badge: 'Instant Delivery',
+        featured: false,
+        isNew: false,
+        createdAt: '2026-11-04',
+        image: './images/ebook.png',
+        description: 'Forget spammy templates. This concise guide breaks down how to write brief, specific outreach emails and DMs that respect the reader’s time and start genuine client conversations.',
+        highlights: [
+          '15 annotated pitch examples across design, dev, and writing',
+          'Simple 2-follow-up cadence that stays polite',
+          'Checklist for subject lines and portfolio links',
+        ],
+      },
+    ];
+
+    const CATEGORIES = [
+      { name: 'E-Books', icon: 'book-open', desc: 'Concise PDF reads' },
+      { name: 'Templates', icon: 'layout-template', desc: 'Editable files' },
+      { name: 'Guides', icon: 'compass', desc: 'Step-by-step SOPs' },
+      { name: 'Bundles', icon: 'layers', desc: 'Best value packs' },
+      { name: 'Toolkits', icon: 'briefcase', desc: 'Systems & sheets' },
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: 'How will I receive my files after payment?',
+        a: 'Every product on Digital Lucky is delivered electronically. Immediately after payment confirmation, a download link (for PDF/ZIP files) or private access link is sent to the email address you enter at checkout. No physical package is shipped.',
+      },
+      {
+        q: 'Do I have to pay a monthly subscription?',
+        a: 'No. Every product is a one-time purchase in Indian Rupees (INR). Once you download your files, you can keep and use them for your personal or internal business projects.',
+      },
+      {
+        q: 'What if I do not see the email in my inbox?',
+        a: 'First check your Promotions, Updates, or Spam folders, as automated delivery emails occasionally land there. If it is still missing after 30 minutes, email Kanhaikumarfusion@gmail.com with your order reference and we will re-send it promptly.',
+      },
+      {
+        q: 'Can I share or resell the files I purchase?',
+        a: 'No. Purchases include a single-user license for your own personal or business use. Redistributing, reselling, or uploading files to public channels or group chats is not permitted under our Terms & Conditions.',
+      },
+      {
+        q: 'What is your refund policy on digital downloads?',
+        a: 'Because digital files are delivered immediately, sales are generally non-refundable once delivered. However, we always refund duplicate charges and replace or refund corrupt/inaccessible files if we cannot fix them within 48 hours.',
+      },
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      currentView: 'home',
+      previousView: 'store',
+      activeProductId: null,
+      cart: [], // array of product IDs (1 license per item)
+      storeCategory: 'All',
+      searchQuery: '',
+      priceFilter: 'all',
+      typeFilter: 'all',
+      sortBy: 'featured',
+      darkMode: false,
+    };
+
+    // Safely hydrate state from localStorage
+    function loadPersistedState() {
+      try {
+        const savedCart = localStorage.getItem('dl_cart_v1');
+        if (savedCart) {
+          const parsed = JSON.parse(savedCart);
+          if (Array.isArray(parsed)) {
+            state.cart = parsed.filter((id) => PRODUCTS_CATALOG.some((p) => p.id === id));
+          }
+        }
+        const savedTheme = localStorage.getItem('dl_theme_v1');
+        if (savedTheme === 'dark') {
+          state.darkMode = true;
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // Safe fallback in restricted environments
+      }
+    }
+
+    function persistCart() {
+      try {
+        localStorage.setItem('dl_cart_v1', JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    function persistTheme() {
+      try {
+        localStorage.setItem('dl_theme_v1', state.darkMode ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    // Format INR currency cleanly
+    function formatINR(num) {
+      return '₹' + Number(num || 0).toLocaleString('en-IN');
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & ROUTING
+    // =========================================================================
+    const VALID_VIEWS = ['home', 'store', 'product', 'about', 'contact', 'privacy', 'terms', 'refund', 'shipping'];
+
+    function navigateTo(view) {
+      const target = VALID_VIEWS.includes(view) ? view : 'home';
+      state.currentView = target;
+
+      VALID_VIEWS.forEach((v) => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== target);
+      });
+
+      // Highlight active nav link
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === target || (target === 'product' && btn.getAttribute('data-nav') === 'store');
+        btn.classList.toggle('text-ink', active);
+        btn.classList.toggle('dark:text-dark-ink', active);
+        btn.classList.toggle('font-semibold', active);
+      });
+
+      // Close mobile menu and policies dropdown
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('policiesDropdownMenu').classList.add('hidden');
+      document.getElementById('policiesDropdownBtn').setAttribute('aria-expanded', 'false');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (target === 'store') renderStoreProducts();
+    }
+
+    // =========================================================================
+    // 4. RENDER HELPERS
+    // =========================================================================
+    function createProductCardHTML(product) {
+      const inCart = state.cart.includes(product.id);
+      const formatLabel = product.format === 'LINK' ? 'Access Link' : product.format;
+      const discount = product.compareAtPrice && product.compareAtPrice > product.price
+        ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
+        : 0;
+
+      return `
+        <article class="product-card group flex flex-col rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface overflow-hidden transition-colors hover:border-ink/25 dark:hover:border-dark-ink/25">
+          <button type="button" data-open-product="${product.id}" class="relative block w-full overflow-hidden bg-paper dark:bg-dark-bg text-left focus:outline-none">
+            <img src="${product.image}" alt="${product.title}" class="product-img w-full h-auto aspect-[4/3] object-cover" loading="lazy" />
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-surface/95 dark:bg-dark-surface/95 text-ink dark:text-dark-ink border border-hairline/80 dark:border-dark-border text-[11px] font-medium backdrop-blur-sm">
+                ${product.category}
+              </span>
+              ${product.badge ? `<span class="px-2.5 py-1 rounded-full bg-pine text-white text-[11px] font-medium">${product.badge}</span>` : ''}
+            </div>
+          </button>
+
+          <div class="flex flex-col flex-1 p-5">
+            <div class="flex items-center gap-2 text-[11px] text-muted dark:text-dark-muted mb-2">
+              <span class="inline-flex items-center gap-1 font-medium text-pine dark:text-emerald-400">
+                <i data-lucide="zap" class="w-3 h-3"></i>
+                Instant Delivery
+              </span>
+              <span>&middot;</span>
+              <span>${formatLabel} &middot; ${product.fileSize}</span>
+            </div>
+
+            <button type="button" data-open-product="${product.id}" class="text-left">
+              <h3 class="text-base font-semibold leading-snug text-ink dark:text-dark-ink group-hover:text-pine dark:group-hover:text-emerald-400 transition-colors">
+                ${product.title}
+              </h3>
+            </button>
+            <p class="text-sm text-muted dark:text-dark-muted mt-1.5 leading-relaxed line-clamp-2 flex-1">
+              ${product.subtitle}
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-hairline dark:border-dark-border flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-2">
+                <span class="text-lg font-semibold tabular-nums text-ink dark:text-dark-ink">${formatINR(product.price)}</span>
+                ${product.compareAtPrice ? `<span class="text-xs text-muted dark:text-dark-muted line-through tabular-nums">${formatINR(product.compareAtPrice)}</span>` : ''}
+                ${discount >= 20 ? `<span class="text-[11px] font-medium text-amber-700 dark:text-amber-400">-${discount}%</span>` : ''}
+              </div>
+              <button
+                type="button"
+                data-add-cart="${product.id}"
+                class="px-3.5 py-2 rounded-md text-xs font-semibold transition-colors ${
+                  inCart
+                    ? 'border border-pine/30 dark:border-emerald-600 bg-pine/5 dark:bg-emerald-950/40 text-pine dark:text-emerald-400'
+                    : 'bg-ink dark:bg-dark-ink text-white dark:text-dark-bg hover:opacity-90'
+                }"
+              >
+                ${inCart ? 'In Cart' : 'Add to Cart'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeCategories() {
+      const container = document.getElementById('homeCategoriesGrid');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const count = PRODUCTS_CATALOG.filter((p) => p.category === cat.name).length;
+        return `
+          <button type="button" data-filter-jump="${cat.name}" class="group p-4 sm:p-5 rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface text-left hover:border-pine/50 dark:hover:border-emerald-600 transition-colors">
+            <div class="w-9 h-9 rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg flex items-center justify-center text-pine dark:text-emerald-400 mb-3">
+              <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-ink dark:text-dark-ink group-hover:text-pine dark:group-hover:text-emerald-400 transition-colors">${cat.name}</h3>
+            <p class="text-xs text-muted dark:text-dark-muted mt-0.5">${cat.desc} &middot; ${count}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFeaturedProducts() {
+      const container = document.getElementById('featuredProductsGrid');
+      const featured = PRODUCTS_CATALOG.filter((p) => p.featured);
+      container.innerHTML = featured.map(createProductCardHTML).join('');
+    }
+
+    function renderFaq() {
+      const container = document.getElementById('faqContainer');
+      container.innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <div class="accordion-item py-5" data-open="${idx === 0 ? 'true' : 'false'}">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+            <span class="text-sm sm:text-base font-medium text-ink dark:text-dark-ink">${item.q}</span>
+            <i data-lucide="plus" class="accordion-icon w-4 h-4 text-muted dark:text-dark-muted shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="text-sm text-muted dark:text-dark-muted leading-relaxed pt-3 pr-6">${item.a}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCategoryTabs() {
+      const tabs = ['All', ...CATEGORIES.map((c) => c.name)];
+      const container = document.getElementById('storeCategoryTabs');
+      container.innerHTML = tabs.map((name) => {
+        const active = state.storeCategory === name;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-category-tab="${name}"
+            class="shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
+              active
+                ? 'bg-pine border-pine text-white dark:bg-emerald-700 dark:border-emerald-700'
+                : 'bg-surface dark:bg-dark-surface border-hairline dark:border-dark-border text-muted dark:text-dark-muted hover:text-ink dark:hover:text-dark-ink'
+            }"
+          >
+            ${name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredProducts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = PRODUCTS_CATALOG.filter((p) => {
+        if (state.storeCategory !== 'All' && p.category !== state.storeCategory) return false;
+        if (state.typeFilter !== 'all' && p.format !== state.typeFilter) return false;
+        if (state.priceFilter === 'under-300' && p.price >= 300) return false;
+        if (state.priceFilter === '300-600' && (p.price < 300 || p.price > 600)) return false;
+        if (state.priceFilter === 'over-600' && p.price <= 600) return false;
+        if (q) {
+          const hay = `${p.title} ${p.subtitle} ${p.category} ${p.format} ${p.deliveryType}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === 'price-asc') {
+        list = [...list].sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'newest') {
+        list = [...list].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+      } else {
+        list = [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
+      }
+      return list;
+    }
+
+    function renderStoreProducts() {
+      renderCategoryTabs();
+      const filtered = getFilteredProducts();
+      const grid = document.getElementById('storeProductsGrid');
+      const empty = document.getElementById('storeEmptyState');
+      const countEl = document.getElementById('storeResultCount');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+
+      const hasFilters = state.storeCategory !== 'All' || state.searchQuery.trim() !== '' || state.priceFilter !== 'all' || state.typeFilter !== 'all' || state.sortBy !== 'featured';
+      resetBtn.classList.toggle('hidden', !hasFilters);
+
+      countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'product' : 'products'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map(createProductCardHTML).join('');
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. FULL-SCREEN PRODUCT DETAIL PAGE
+    // =========================================================================
+    function getProductCompatibility(format) {
+      if (format === 'PDF') return 'Phone, Tablet, Laptop (Any PDF viewer)';
+      if (format === 'ZIP') return 'Windows, Mac, Android & iOS (extractable)';
+      return 'Web browser, Notion & Google Sheets';
+    }
+
+    function getProductAudience(product) {
+      const map = {
+        'E-Books': [
+          'Freelancers and solo creators looking for clear, practical playbooks',
+          'Beginners who prefer structured, fluff-free guides over long videos',
+          'Anyone building an independent digital or service-based income',
+        ],
+        'Templates': [
+          'Service providers who want polished client documents fast',
+          'Small business owners tired of formatting files from scratch',
+          'Creators looking for reusable, ready-to-edit systems',
+        ],
+        'Guides': [
+          'Busy professionals who want step-by-step checklists in one place',
+          'Founders and freelancers improving outreach and client workflows',
+          'Readers who prefer quick 30-minute actionable field guides',
+        ],
+        'Bundles': [
+          'Creators who want multiple guides and templates at a major discount',
+          'Freelancers launching their first digital product or studio workflow',
+          'Buyers who prefer one complete download instead of separate orders',
+        ],
+        'Toolkits': [
+          'Solo builders who want lightweight trackers and review sheets',
+          'Students, writers, and freelancers managing weekly priorities',
+          'Teams and individuals who prefer clean, distraction-free layouts',
+        ],
+      };
+      return map[product.category] || map['E-Books'];
+    }
+
+    function getProductFaqs(product) {
+      const formatLabel = product.format === 'LINK' ? 'private access link' : `${product.format} download link`;
+      return [
+        {
+          q: `How do I receive "${product.title}" after payment?`,
+          a: `Right after PayU confirms your payment, we send your ${formatLabel} directly to the email address entered at checkout. There is zero physical shipping and no waiting period.`,
+        },
+        {
+          q: 'Which devices or apps do I need to open this file?',
+          a: `Compatibility: ${getProductCompatibility(product.format)}. Everything is lightweight (${product.fileSize}) and tested for smooth viewing on both mobile and desktop screens.`,
+        },
+        {
+          q: 'Is this a one-time payment or a subscription?',
+          a: `It is a single one-time payment of ${formatINR(product.price)} (inclusive of ₹0 electronic delivery). You keep the resource forever for personal or internal business use.`,
+        },
+        {
+          q: 'What if the file link fails to open or I miss the email?',
+          a: 'Check your Promotions, Updates, or Spam folders first. If you still cannot find or open your file, email Kanhaikumarfusion@gmail.com with your order ID and we will send a fresh link promptly.',
+        },
+        {
+          q: 'Can I get a refund after purchasing a digital download?',
+          a: 'Because digital items are delivered electronically right away, sales are generally non-refundable once delivered. Duplicate charges are refunded in full, and corrupt or inaccessible files are replaced or refunded if unresolved within 48 hours.',
+        },
+      ];
+    }
+
+    function openProductModal(productId) {
+      const p = PRODUCTS_CATALOG.find((item) => item.id === productId);
+      if (!p) return;
+
+      if (state.currentView !== 'product') {
+        state.previousView = state.currentView || 'store';
+      }
+      state.activeProductId = p.id;
+      renderProductDetailPage(p);
+      navigateTo('product');
+    }
+
+    function renderProductDetailPage(p) {
+      const inCart = state.cart.includes(p.id);
+      const formatLabel = p.format === 'LINK' ? 'Private Access Link' : `${p.format} File`;
+      const discount = p.compareAtPrice && p.compareAtPrice > p.price
+        ? Math.round(((p.compareAtPrice - p.price) / p.compareAtPrice) * 100)
+        : 0;
+      const savings = p.compareAtPrice && p.compareAtPrice > p.price ? p.compareAtPrice - p.price : 0;
+      const compatibility = getProductCompatibility(p.format);
+      const audience = getProductAudience(p);
+      const faqs = getProductFaqs(p);
+      const related = PRODUCTS_CATALOG.filter((item) => item.id !== p.id)
+        .sort((a, b) => (a.category === p.category ? -1 : 1) - (b.category === p.category ? -1 : 1))
+        .slice(0, 3);
+      const backLabel = state.previousView === 'home' ? 'Back to Home' : 'Back to Products';
+      const backView = state.previousView === 'home' ? 'home' : 'store';
+
+      const container = document.getElementById('productPageContent');
+      container.innerHTML = `
+        <!-- Top Breadcrumb / Back Bar -->
+        <div class="border-b border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" data-nav="${backView}" class="inline-flex items-center gap-1.5 text-sm font-medium text-ink dark:text-dark-ink hover:text-pine dark:hover:text-emerald-400 transition-colors">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              ${backLabel}
+            </button>
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-2 text-xs text-muted dark:text-dark-muted">
+              <button type="button" data-nav="home" class="hover:text-ink dark:hover:text-dark-ink">Home</button>
+              <span>/</span>
+              <button type="button" data-filter-jump="${p.category}" class="hover:text-ink dark:hover:text-dark-ink">${p.category}</button>
+              <span>/</span>
+              <span class="text-ink dark:text-dark-ink font-medium truncate max-w-[260px]">${p.title}</span>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Main Product Hero Section -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Left: Product Visual (sticky on desktop) -->
+            <div class="lg:col-span-6 lg:sticky lg:top-24 space-y-4">
+              <div class="relative rounded-xl overflow-hidden border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+                <img src="${p.image}" alt="${p.title}" class="w-full h-auto aspect-[4/3] object-cover" />
+                <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-full bg-surface/95 dark:bg-dark-surface/95 text-ink dark:text-dark-ink border border-hairline dark:border-dark-border text-xs font-medium backdrop-blur-sm">
+                    ${p.category}
+                  </span>
+                  ${p.badge ? `<span class="px-3 py-1 rounded-full bg-pine text-white text-xs font-medium">${p.badge}</span>` : ''}
+                </div>
+              </div>
+
+              <!-- File Guarantee Strip -->
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+                  <i data-lucide="zap" class="w-4 h-4 text-pine dark:text-emerald-400 mx-auto mb-1"></i>
+                  <p class="text-[11px] font-medium text-ink dark:text-dark-ink">Instant Email</p>
+                </div>
+                <div class="p-3 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-pine dark:text-emerald-400 mx-auto mb-1"></i>
+                  <p class="text-[11px] font-medium text-ink dark:text-dark-ink">PayU Secured</p>
+                </div>
+                <div class="p-3 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+                  <i data-lucide="infinity" class="w-4 h-4 text-pine dark:text-emerald-400 mx-auto mb-1"></i>
+                  <p class="text-[11px] font-medium text-ink dark:text-dark-ink">Lifetime Access</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Complete Product Details & Purchase Actions -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-2 text-xs text-muted dark:text-dark-muted">
+                  <span class="inline-flex items-center gap-1 font-medium text-pine dark:text-emerald-400">
+                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                    Instant Electronic Delivery
+                  </span>
+                  <span>&middot;</span>
+                  <span>${formatLabel}</span>
+                  <span>&middot;</span>
+                  <span class="tabular-nums">${p.fileSize}</span>
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-5xl leading-[1.08] tracking-tight text-ink dark:text-dark-ink">
+                  ${p.title}
+                </h1>
+                <p class="text-base sm:text-lg text-muted dark:text-dark-muted leading-relaxed">
+                  ${p.subtitle}
+                </p>
+              </div>
+
+              <!-- Price Box -->
+              <div class="p-5 sm:p-6 rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface space-y-5">
+                <div class="flex flex-wrap items-baseline justify-between gap-3">
+                  <div class="flex items-baseline gap-2.5">
+                    <span class="text-3xl font-semibold tabular-nums text-ink dark:text-dark-ink">${formatINR(p.price)}</span>
+                    ${p.compareAtPrice ? `<span class="text-base text-muted dark:text-dark-muted line-through tabular-nums">${formatINR(p.compareAtPrice)}</span>` : ''}
+                    ${discount > 0 ? `<span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-semibold">Save ${discount}% (${formatINR(savings)})</span>` : ''}
+                  </div>
+                  <span class="text-xs text-muted dark:text-dark-muted">One-time payment &middot; ₹0 shipping</span>
+                </div>
+
+                <!-- Primary Action Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    data-add-cart="${p.id}"
+                    data-product-page-add="${p.id}"
+                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink text-sm font-semibold hover:border-ink/40 dark:hover:border-dark-ink/40 transition-colors"
+                  >
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span>${inCart ? 'View in Cart' : 'Add to Cart'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-buy-now="${p.id}"
+                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-pine hover:bg-pine-hover dark:bg-emerald-700 dark:hover:bg-emerald-600 text-white text-sm font-semibold transition-colors"
+                  >
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    Buy Now
+                  </button>
+                </div>
+
+                <p class="text-xs text-muted dark:text-dark-muted flex items-start gap-2 leading-relaxed">
+                  <i data-lucide="mail-check" class="w-4 h-4 text-pine dark:text-emerald-400 shrink-0 mt-0.5"></i>
+                  <span>Files/links are emailed immediately after PayU payment confirmation (UPI, Cards, Net Banking). Single-user personal &amp; internal business license.</span>
+                </p>
+              </div>
+
+              <!-- Complete Overview -->
+              <div class="space-y-2.5 pt-2">
+                <h2 class="font-display text-2xl sm:text-3xl text-ink dark:text-dark-ink">Overview</h2>
+                <p class="text-sm sm:text-base text-muted dark:text-dark-muted leading-relaxed">
+                  ${p.description}
+                </p>
+              </div>
+
+              <!-- Technical Specs Grid -->
+              <div class="space-y-3">
+                <h2 class="text-xs uppercase tracking-wider font-semibold text-muted dark:text-dark-muted">File Specifications</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                  <div class="p-3.5 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+                    <p class="text-xs text-muted dark:text-dark-muted">Format</p>
+                    <p class="font-semibold text-ink dark:text-dark-ink mt-0.5">${formatLabel}</p>
+                  </div>
+                  <div class="p-3.5 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+                    <p class="text-xs text-muted dark:text-dark-muted">File Size</p>
+                    <p class="font-semibold text-ink dark:text-dark-ink mt-0.5 tabular-nums">${p.fileSize}</p>
+                  </div>
+                  <div class="p-3.5 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+                    <p class="text-xs text-muted dark:text-dark-muted">Contents</p>
+                    <p class="font-semibold text-ink dark:text-dark-ink mt-0.5">${p.pagesOrItems}</p>
+                  </div>
+                  <div class="p-3.5 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+                    <p class="text-xs text-muted dark:text-dark-muted">Delivery</p>
+                    <p class="font-semibold text-ink dark:text-dark-ink mt-0.5">${p.deliveryType}</p>
+                  </div>
+                  <div class="p-3.5 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+                    <p class="text-xs text-muted dark:text-dark-muted">License</p>
+                    <p class="font-semibold text-ink dark:text-dark-ink mt-0.5">Single-user</p>
+                  </div>
+                  <div class="p-3.5 rounded-lg border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+                    <p class="text-xs text-muted dark:text-dark-muted">Released</p>
+                    <p class="font-semibold text-ink dark:text-dark-ink mt-0.5 tabular-nums">${p.createdAt}</p>
+                  </div>
+                </div>
+                <p class="text-xs text-muted dark:text-dark-muted">
+                  <strong class="text-ink dark:text-dark-ink font-medium">Compatibility:</strong> ${compatibility}
+                </p>
+              </div>
+
+              <!-- What's Inside -->
+              <div class="p-5 sm:p-6 rounded-xl border border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface space-y-3">
+                <h2 class="text-sm font-semibold text-ink dark:text-dark-ink">What's inside (${p.pagesOrItems})</h2>
+                <ul class="space-y-2.5">
+                  ${p.highlights.map((h) => `
+                    <li class="flex items-start gap-2.5 text-sm text-muted dark:text-dark-muted leading-relaxed">
+                      <i data-lucide="check" class="w-4 h-4 text-pine dark:text-emerald-400 shrink-0 mt-0.5"></i>
+                      <span>${h}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <!-- Who This Is For -->
+              <div class="space-y-3">
+                <h2 class="text-sm font-semibold text-ink dark:text-dark-ink">Ideal for</h2>
+                <ul class="space-y-2">
+                  ${audience.map((line) => `
+                    <li class="flex items-start gap-2.5 text-sm text-muted dark:text-dark-muted leading-relaxed">
+                      <span class="w-1.5 h-1.5 rounded-full bg-pine dark:bg-emerald-400 shrink-0 mt-2"></span>
+                      <span>${line}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How Delivery Works -->
+        <div class="border-y border-hairline dark:border-dark-border bg-surface dark:bg-dark-surface">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h2 class="font-display text-3xl sm:text-4xl mb-8">How digital delivery works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="space-y-2">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-pine text-white text-xs font-semibold tabular-nums">1</span>
+                <h3 class="text-sm font-semibold">Complete Checkout</h3>
+                <p class="text-sm text-muted dark:text-dark-muted leading-relaxed">Enter your name, email, and phone number, then pay securely via PayU (UPI, card, or net banking).</p>
+              </div>
+              <div class="space-y-2">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-pine text-white text-xs font-semibold tabular-nums">2</span>
+                <h3 class="text-sm font-semibold">Instant Email Sent</h3>
+                <p class="text-sm text-muted dark:text-dark-muted leading-relaxed">Once payment is confirmed, your ${formatLabel.toLowerCase()} is delivered electronically to your inbox—usually within 2–5 minutes.</p>
+              </div>
+              <div class="space-y-2">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-pine text-white text-xs font-semibold tabular-nums">3</span>
+                <h3 class="text-sm font-semibold">Download &amp; Use</h3>
+                <p class="text-sm text-muted dark:text-dark-muted leading-relaxed">Save your files permanently. Need help or a fresh link later? Email <a href="mailto:Kanhaikumarfusion@gmail.com" class="text-pine dark:text-emerald-400 underline">Kanhaikumarfusion@gmail.com</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product-Specific FAQ Accordion -->
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="text-center mb-8">
+            <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Product FAQ</p>
+            <h2 class="font-display text-3xl sm:text-4xl mt-1">Questions about this resource</h2>
+          </div>
+          <div class="divide-y divide-hairline dark:divide-dark-border border-y border-hairline dark:border-dark-border">
+            ${faqs.map((item, idx) => `
+              <div class="accordion-item py-5" data-open="${idx === 0 ? 'true' : 'false'}">
+                <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+                  <span class="text-sm sm:text-base font-medium text-ink dark:text-dark-ink">${item.q}</span>
+                  <i data-lucide="plus" class="accordion-icon w-4 h-4 text-muted dark:text-dark-muted shrink-0"></i>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <p class="text-sm text-muted dark:text-dark-muted leading-relaxed pt-3 pr-6">${item.a}</p>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="mt-6 text-center text-xs text-muted dark:text-dark-muted space-x-3">
+            <button type="button" data-nav="shipping" class="underline hover:text-ink dark:hover:text-dark-ink">Shipping &amp; Delivery Policy</button>
+            <span>&middot;</span>
+            <button type="button" data-nav="refund" class="underline hover:text-ink dark:hover:text-dark-ink">Refund Policy</button>
+            <span>&middot;</span>
+            <button type="button" data-nav="terms" class="underline hover:text-ink dark:hover:text-dark-ink">License Terms</button>
+          </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8">
+          <div class="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-muted dark:text-dark-muted font-medium">Keep Exploring</p>
+              <h2 class="font-display text-3xl mt-1">You might also like</h2>
+            </div>
+            <button type="button" data-nav="store" class="text-sm font-medium text-pine dark:text-emerald-400 hover:underline underline-offset-4">All products</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${related.map(createProductCardHTML).join('')}
+          </div>
+        </div>
+
+        <!-- Mobile Sticky Bottom Purchase Bar -->
+        <div class="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-hairline dark:border-dark-border bg-surface/95 dark:bg-dark-surface/95 backdrop-blur-md px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+          <div class="flex items-center justify-between gap-3">
+            <div class="shrink-0">
+              <p class="text-lg font-semibold leading-none tabular-nums text-ink dark:text-dark-ink">${formatINR(p.price)}</p>
+              ${p.compareAtPrice ? `<p class="text-[11px] text-muted dark:text-dark-muted line-through tabular-nums mt-0.5">${formatINR(p.compareAtPrice)}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-2 flex-1 max-w-[260px]">
+              <button
+                type="button"
+                data-add-cart="${p.id}"
+                data-product-page-add="${p.id}"
+                class="flex-1 px-3 py-2.5 rounded-md border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg text-ink dark:text-dark-ink text-xs font-semibold whitespace-nowrap"
+              >
+                ${inCart ? 'In Cart' : 'Add to Cart'}
+              </button>
+              <button
+                type="button"
+                data-buy-now="${p.id}"
+                class="flex-1 px-3 py-2.5 rounded-md bg-pine hover:bg-pine-hover dark:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap"
+              >
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    function syncProductPageCartButtons() {
+      if (state.currentView !== 'product' || !state.activeProductId) return;
+      const inCart = state.cart.includes(state.activeProductId);
+      document.querySelectorAll(`[data-product-page-add="${state.activeProductId}"]`).forEach((btn) => {
+        const span = btn.querySelector('span');
+        if (span) {
+          span.textContent = inCart ? 'View in Cart' : 'Add to Cart';
+        } else {
+          btn.textContent = inCart ? 'In Cart' : 'Add to Cart';
+        }
+      });
+    }
+
+    function closeProductModal() {
+      // No-op: product details now render as a full-screen page (#view-product)
+    }
+
+    // =========================================================================
+    // 6. CART & CHECKOUT DRAWER
+    // =========================================================================
+    function renderCart() {
+      const badge = document.getElementById('cartCountBadge');
+      badge.textContent = String(state.cart.length);
+
+      const listEl = document.getElementById('cartItemsList');
+      const emptyEl = document.getElementById('cartEmptyState');
+      const formEl = document.getElementById('checkoutForm');
+
+      if (state.cart.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        formEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      formEl.classList.remove('hidden');
+
+      let total = 0;
+      listEl.innerHTML = state.cart.map((id) => {
+        const p = PRODUCTS_CATALOG.find((item) => item.id === id);
+        if (!p) return '';
+        total += p.price;
+        return `
+          <div class="flex items-center gap-3 p-3 rounded-lg border border-hairline dark:border-dark-border bg-paper dark:bg-dark-bg">
+            <img src="${p.image}" alt="${p.title}" class="w-16 h-12 rounded object-cover shrink-0 border border-hairline dark:border-dark-border" />
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium truncate">${p.title}</p>
+              <p class="text-xs text-muted dark:text-dark-muted">${p.deliveryType} &middot; ${p.fileSize}</p>
+              <p class="text-sm font-semibold tabular-nums mt-0.5">${formatINR(p.price)}</p>
+            </div>
+            <button type="button" data-remove-cart="${p.id}" class="p-1.5 rounded text-muted hover:text-red-600 dark:text-dark-muted dark:hover:text-red-400 transition-colors" aria-label="Remove ${p.title}">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('summarySubtotal').textContent = formatINR(total);
+      document.getElementById('summaryTotal').textContent = formatINR(total);
+      lucide.createIcons();
+    }
+
+    function openCart() {
+      renderCart();
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        drawer.classList.remove('drawer-closed');
+        drawer.classList.add('drawer-open');
+      });
+    }
+
+    function closeCart() {
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.remove('drawer-open');
+      drawer.classList.add('drawer-closed');
+      setTimeout(() => drawer.classList.add('hidden'), 260);
+    }
+
+    function addToCart(productId, openAfter = false) {
+      const product = PRODUCTS_CATALOG.find((p) => p.id === productId);
+      if (!product) return;
+      if (!state.cart.includes(productId)) {
+        state.cart.push(productId);
+        persistCart();
+        showToast(`Added "${product.title}" to cart`);
+      } else if (!openAfter) {
+        openCart();
+        return;
+      }
+      renderCart();
+      renderFeaturedProducts();
+      if (state.currentView === 'store') renderStoreProducts();
+      if (state.currentView === 'product') {
+        syncProductPageCartButtons();
+        if (state.activeProductId) {
+          const activeProd = PRODUCTS_CATALOG.find((p) => p.id === state.activeProductId);
+          if (activeProd) renderProductDetailPage(activeProd);
+        }
+      }
+      lucide.createIcons();
+      if (openAfter) {
+        openCart();
+      }
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter((id) => id !== productId);
+      persistCart();
+      renderCart();
+      renderFeaturedProducts();
+      if (state.currentView === 'store') renderStoreProducts();
+      if (state.currentView === 'product' && state.activeProductId) {
+        const activeProd = PRODUCTS_CATALOG.find((p) => p.id === state.activeProductId);
+        if (activeProd) renderProductDetailPage(activeProd);
+      }
+      lucide.createIcons();
+    }
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    // Copy helper with execCommand fallback
+    function copyText(str) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => showToast('Email copied to clipboard')).catch(() => fallbackCopy(str));
+      } else {
+        fallbackCopy(str);
+      }
+    }
+    function fallbackCopy(str) {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email copied to clipboard');
+      } catch (e) {
+        showToast('Copy failed — please copy manually');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 7. EVENT DELEGATION & INITIALIZATION
+    // =========================================================================
+    function bindEvents() {
+      // Global click delegation
+      document.addEventListener('click', (e) => {
+        const navBtn = e.target.closest('[data-nav]');
+        if (navBtn) {
+          closeCart();
+          closeProductModal();
+          navigateTo(navBtn.getAttribute('data-nav'));
+          return;
+        }
+
+        const catJump = e.target.closest('[data-filter-jump]');
+        if (catJump) {
+          state.storeCategory = catJump.getAttribute('data-filter-jump');
+          navigateTo('store');
+          return;
+        }
+
+        const catTab = e.target.closest('[data-category-tab]');
+        if (catTab) {
+          state.storeCategory = catTab.getAttribute('data-category-tab');
+          renderStoreProducts();
+          return;
+        }
+
+        const openProd = e.target.closest('[data-open-product]');
+        if (openProd) {
+          openProductModal(openProd.getAttribute('data-open-product'));
+          return;
+        }
+
+        const addBtn = e.target.closest('[data-add-cart]');
+        if (addBtn) {
+          const id = addBtn.getAttribute('data-add-cart');
+          addToCart(id, false);
+          if (addBtn.getAttribute('data-modal-action') === 'add') {
+            addBtn.textContent = 'In Cart';
+          }
+          return;
+        }
+
+        const buyBtn = e.target.closest('[data-buy-now]');
+        if (buyBtn) {
+          addToCart(buyBtn.getAttribute('data-buy-now'), true);
+          return;
+        }
+
+        const remBtn = e.target.closest('[data-remove-cart]');
+        if (remBtn) {
+          removeFromCart(remBtn.getAttribute('data-remove-cart'));
+          return;
+        }
+
+        const accTrigger = e.target.closest('.accordion-trigger');
+        if (accTrigger) {
+          const item = accTrigger.closest('.accordion-item');
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', isOpen ? 'false' : 'true');
+          accTrigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          return;
+        }
+
+        // Close policies dropdown on outside click
+        if (!e.target.closest('#policiesDropdownWrap')) {
+          document.getElementById('policiesDropdownMenu').classList.add('hidden');
+          document.getElementById('policiesDropdownBtn').setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Policies dropdown toggle
+      document.getElementById('policiesDropdownBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const menu = document.getElementById('policiesDropdownMenu');
+        const btn = document.getElementById('policiesDropdownBtn');
+        const willOpen = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !willOpen);
+        btn.setAttribute('aria-expanded', String(willOpen));
+      });
+
+      // Mobile menu toggle
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      // Theme toggle
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        document.documentElement.classList.toggle('dark', state.darkMode);
+        persistTheme();
+      });
+
+      // Cart drawer buttons
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      document.getElementById('cartDrawerBackdrop').addEventListener('click', closeCart);
+      document.getElementById('cartBrowseBtn').addEventListener('click', () => {
+        closeCart();
+        navigateTo('store');
+      });
+
+      // Product details are rendered as a full-screen view (#view-product)
+
+      // PayU modal close
+      document.getElementById('closePayuModal').addEventListener('click', () => document.getElementById('payuModal').classList.add('hidden'));
+      document.getElementById('donePayuModal').addEventListener('click', () => document.getElementById('payuModal').classList.add('hidden'));
+      document.getElementById('payuModalBackdrop').addEventListener('click', () => document.getElementById('payuModal').classList.add('hidden'));
+
+      // Schema modal open/close
+      document.getElementById('openSchemaModalBtn').addEventListener('click', () => {
+        document.getElementById('schemaPreview').textContent = JSON.stringify({
+          firebaseConfig: FIREBASE_CONFIG_TEMPLATE,
+          productDocumentSchema: ADMIN_PRODUCT_CONFIG_SCHEMA,
+        }, null, 2);
+        document.getElementById('schemaModal').classList.remove('hidden');
+      });
+      document.getElementById('closeSchemaModal').addEventListener('click', () => document.getElementById('schemaModal').classList.add('hidden'));
+      document.getElementById('doneSchemaModal').addEventListener('click', () => document.getElementById('schemaModal').classList.add('hidden'));
+      document.getElementById('schemaModalBackdrop').addEventListener('click', () => document.getElementById('schemaModal').classList.add('hidden'));
+
+      // Store filter controls
+      document.getElementById('storeSearchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderStoreProducts();
+      });
+      document.getElementById('storePriceFilter').addEventListener('change', (e) => {
+        state.priceFilter = e.target.value;
+        renderStoreProducts();
+      });
+      document.getElementById('storeTypeFilter').addEventListener('change', (e) => {
+        state.typeFilter = e.target.value;
+        renderStoreProducts();
+      });
+      document.getElementById('storeSortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderStoreProducts();
+      });
+
+      const resetAll = () => {
+        state.storeCategory = 'All';
+        state.searchQuery = '';
+        state.priceFilter = 'all';
+        state.typeFilter = 'all';
+        state.sortBy = 'featured';
+        document.getElementById('storeSearchInput').value = '';
+        document.getElementById('storePriceFilter').value = 'all';
+        document.getElementById('storeTypeFilter').value = 'all';
+        document.getElementById('storeSortSelect').value = 'featured';
+        renderStoreProducts();
+      };
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAll);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
+
+      // Copy support email
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        copyText('Kanhaikumarfusion@gmail.com');
+      });
+
+      // Contact form submit
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value.trim();
+        e.target.reset();
+        showToast(`Thanks ${name || ''}! Message logged for support.`);
+      });
+
+      // Checkout form submit -> trigger PayU placeholder hook
+      document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (state.cart.length === 0) return;
+
+        const items = state.cart
+          .map((id) => PRODUCTS_CATALOG.find((p) => p.id === id))
+          .filter(Boolean)
+          .map((p) => ({ id: p.id, title: p.title, price: p.price, format: p.format }));
+
+        const amount = items.reduce((sum, item) => sum + item.price, 0);
+        const orderId = 'DL-' + Date.now().toString().slice(-6);
+
+        window.initiatePayUCheckout({
+          txnid: orderId,
+          amount: amount,
+          currency: 'INR',
+          productinfo: items.map((i) => i.id).join(','),
+          firstname: document.getElementById('buyerName').value.trim(),
+          email: document.getElementById('buyerEmail').value.trim(),
+          phone: document.getElementById('buyerPhone').value.trim(),
+          items: items,
+          deliveryMode: 'ELECTRONIC_EMAIL_ONLY',
+        });
+      });
+
+      // Escape key closes open modals/drawer
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProductModal();
+          document.getElementById('payuModal').classList.add('hidden');
+          document.getElementById('schemaModal').classList.add('hidden');
+          if (!document.getElementById('cartDrawer').classList.contains('hidden')) closeCart();
+        }
+      });
+    }
+
+    // Load latest products from ./products.json (so you can edit catalog without touching index.html)
+    async function loadExternalProducts() {
+      try {
+        const res = await fetch('./products.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          PRODUCTS_CATALOG.length = 0;
+          data.filter((item) => item && item.active !== false).forEach((item) => PRODUCTS_CATALOG.push(item));
+          renderHomeCategories();
+          renderFeaturedProducts();
+          if (state.currentView === 'store') renderStoreProducts();
+          if (state.currentView === 'product' && state.activeProductId) {
+            const p = PRODUCTS_CATALOG.find((x) => x.id === state.activeProductId);
+            if (p) renderProductDetailPage(p);
+          }
+          renderCart();
+          lucide.createIcons();
+        }
+      } catch (e) {
+        // Fallback to built-in catalog when opened directly via file://
+      }
+    }
+
+    // Boot
+    loadPersistedState();
+    renderHomeCategories();
+    renderFeaturedProducts();
+    renderFaq();
+    renderCart();
+    bindEvents();
+    lucide.createIcons();
+    loadExternalProducts();
+  </script>
+</body>
+</html>
